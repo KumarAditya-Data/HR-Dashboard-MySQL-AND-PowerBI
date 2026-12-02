@@ -7,6 +7,26 @@ Data Cleaning & Analysis - MySQL Workbench
 
 Data Visualization - PowerBI
 
+# HR Workforce & Attrition Analytics (MySQL & Power BI)
+
+An end-to-end data cleaning, SQL querying, and Power BI reporting project analyzing **22,214 employee records** across **13 departments** (`Engineering`, `Accounting`, `Human Resources`, `Sales`, `Training`, `Services`, `Business Development`, `Research and Development`, `Support`, `Product Management`, `Marketing`, `Legal`, and `Auditing`).
+
+## Key Highlights & Findings
+* **Data Hygiene & Feature Engineering (MySQL):** Standardized mixed date strings (`%m/%d/%Y`, `%m-%d-%Y`, and UTC timestamps), renamed the BOM-prefixed `id` column to `emp_id`, calculated employee `age` via `TIMESTAMPDIFF(YEAR, birthdate, CURDATE())`, filtered `age >= 18`, and separated active vs. terminated employees (`termdate`).
+* **Workforce & Location Split:** Tracked **74.97% (13K)** Headquarters vs. **25.03% (4K)** Remote distribution, geographic concentration across US states (led by **Ohio**), and a **9-year** average employment tenure among terminated employees.
+* **Demographics, Tenure & Turnover:** Evaluated gender and race/ethnicity distributions, age brackets (**35–44** at **4.6K**, **25–34** at **4.4K**, **45–54** at **4.3K**), yearly hire-vs.-termination trends (2000–2020), and departmental turnover rates (up to **0.20**).
+
+## Repository Structure
+* `Human Resources.csv` — Raw HR dataset (22,214 records).
+* `Data_Cleaning_Query.sql` — Schema fixes, date/timestamp normalization, and age calculation.
+* `HR Data Questions.sql` — 11 business questions covering demographics, attrition, tenure, and hiring trends.
+* `HR,SQL QUERY.sql` — Complete SQL cleaning and analytical queries.
+* `HRPDF.pdf` — Exported Power BI HR Employee Distribution Report.
+
+## Tools & Skills Demonstrated
+* **MySQL:** Data cleaning, `STR_TO_DATE`, `DATE_FORMAT`, `TIMESTAMPDIFF`, `DATEDIFF`, `CASE WHEN` conditional aggregation, subqueries, `GROUP BY` / `ORDER BY`.
+* **Power BI:** Demographic & departmental bar charts, geographic map visual, KPI cards, and cross-filtered HR distribution reporting.
+
 # Questions
 
 1. What is the gender breakdown of employees in the company?
@@ -21,18 +41,6 @@ Data Visualization - PowerBI
 10. How has the company's employee count changed over time based on hire and term dates?
 11. What is the tenure distribution for each department?
 
-# Summary of Findings
-
-1. There are more male employees.
-2. White race is the most dominant while Native Hawaiian and American Indian are the least dominant.
-3. The youngest employee is 20 years old and the oldest is 57 years old
-4. 5 age groups were created (18-24, 25-34, 35-44, 45-54, 55-64). A large number of employees were between 25-34 followed by 35-44 while the smallest group was 55-64.
-5. A large number of employees work at the headquarters versus remotely.
-6. The average length of employment for terminated employees is around 7 years.
-7. The gender distribution across departments is fairly balanced but there are generally more male than female employees.
-8. The Marketing department has the highest turnover rate followed by Training. The least turn over rate are in the Research and development, Support and Legal departments.
-9. A large number of employees come from the state of Ohio.
-10. The net change in employees has increased over the years.
 
 # Limitations
 
